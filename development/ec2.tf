@@ -1,13 +1,14 @@
 module "dev_compute_1" {
-  source      = "../modules/compute"
+  source      = "app.terraform.io/dvarma-org/compute/modules"
+  version     = "1.0.0"
   environment = module.dev_vpc_1.environment
   amis = {
-    us-east-1 = "ami-04505e74c0741db8d" # ubuntu 20.04 LTS
-    us-east-2 = "ami-04505e74c0741db90" # ubuntu 20.04 LTS
+    ap-south-1 = "ami-006f82a1d5a27da54" # ubuntu 20.04 LTS
+    ap-south-2 = "ami-03f1d2b3639314198" # ubuntu 20.04 LTS
   }
   aws_region           = var.aws_region
-  instance_type        = "t2.nano"
-  key_name             = "SecOps-Key"
+  instance_type        = "t3.nano"
+  key_name             = "mum-kvpair"
   iam_instance_profile = module.dev_iam_1.instprofile
   public_subnets       = module.dev_vpc_1.public_subnets_id
   private_subnets      = module.dev_vpc_1.private_subnets_id
@@ -18,7 +19,8 @@ module "dev_compute_1" {
 }
 
 module "dev_elb_1" {
-  source          = "../modules/elb"
+  source          = "app.terraform.io/dvarma-org/elb/modules"
+  version         = "1.0.0"
   environment     = module.dev_vpc_1.environment
   nlbname         = "dev-nlb"
   subnets         = module.dev_vpc_1.public_subnets_id
@@ -28,7 +30,8 @@ module "dev_elb_1" {
 }
 
 module "dev_elb_1_public" {
-  source          = "../modules/elb"
+  source          = "app.terraform.io/dvarma-org/elb/modules"
+  version         = "1.0.0"
   environment     = module.dev_vpc_1.environment
   nlbname         = "dev-nlb-public"
   subnets         = module.dev_vpc_1.public_subnets_id
@@ -38,8 +41,9 @@ module "dev_elb_1_public" {
 }
 
 module "dev_iam_1" {
-  source              = "../modules/iam"
+  source              = "app.terraform.io/dvarma-org/iam/modules"
+  version             = "1.0.0"
   environment         = module.dev_vpc_1.environment
-  rolename            = "SaiTMRole"
-  instanceprofilename = "SaiTMinstprofile"
+  rolename            = "Avarmarole"
+  instanceprofilename = "Varmainstprofile"
 }

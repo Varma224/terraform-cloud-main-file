@@ -11,8 +11,8 @@ terraform {
     }
   }
   backend "s3" {
-    bucket = "sais3bucket236"
+    bucket = "avarma-test-bucket"
     key    = "dev-modules.tfstate"
-    region = "us-east-1"
+    region = "ap-south-1"
   }
 }
