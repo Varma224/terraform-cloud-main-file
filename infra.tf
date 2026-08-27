@@ -1,5 +1,5 @@
 module "dev_vpc_1" {
-  source             = "app.terraform.io/dvarma-org/elb/network/modules"
+  source             = "app.terraform.io/dvarma-org/network/modules"
   version            = "1.0.0"
   vpc_cidr           = "10.90.0.0/16"
   vpc_name           = "dev_vpc_1"
